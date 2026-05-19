@@ -1,0 +1,18 @@
+export const CONTACT = {
+  name: "Sim Sim Restaurant",
+  tagline: "Oriental dining in Tashkent",
+  phone: "+998712535434",
+  phoneDisplay: "+998 71 253 54 34",
+  secondaryPhone: "+998981373399",
+  secondaryPhoneDisplay: "+998 98 137 33 99",
+  telegram: "https://t.me/simsim_restaurant",
+  telegramHandle: "@simsim_restaurant",
+  instagram: "https://instagram.com/simsim_restaurant",
+  instagramHandle: "@simsim_restaurant",
+  facebook: "https://facebook.com/simsimrestaurant",
+  facebookHandle: "Sim Sim Restaurant",
+  maps: "https://www.google.com/maps/search/?api=1&query=Sim+Sim+Restaurant+Mukimi+Street+Tashkent",
+  address: "Mukimi Street, Tashkent",
+  landmark: "Near Mukimi Street, exact entrance to be confirmed",
+  hours: "Daily, hours to be confirmed",
+};

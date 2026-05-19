@@ -1,0 +1,253 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-emerald: var(--emerald);
+  --color-brown: var(--brown);
+  --color-brown-deep: var(--brown-deep);
+  --color-beige: var(--beige);
+  --color-burgundy: var(--burgundy);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Sim Sim brand — warm ivory, deep brown, antique gold */
+  --bg-primary: #f6f1e7;
+  --bg-logo-navy: #152033;
+  --gold-primary: #c9a24a;
+  --gold-hover: #d8b45f;
+  --text-cream: #f6f1e7;
+  --text-muted: #6f5a49;
+  --emerald: #2d5b4f;
+  --brown: #2b1a12;
+  --brown-deep: #1c120b;
+  --beige: #eadfcd;
+  --burgundy: #6e1f2a;
+  --card-bg: rgba(255, 252, 245, 0.86);
+  --card-border: rgba(201, 162, 74, 0.42);
+
+  --navy-deep: var(--bg-logo-navy);
+  --navy: var(--bg-primary);
+  --gold: var(--gold-primary);
+  --gold-soft: #e6c975;
+  --ivory: var(--text-cream);
+
+  --background: var(--bg-primary);
+  --foreground: var(--brown-deep);
+  --card: var(--card-bg);
+  --card-foreground: var(--brown-deep);
+  --popover: rgba(255, 252, 245, 0.96);
+  --popover-foreground: var(--text-cream);
+  --primary: var(--gold-primary);
+  --primary-foreground: var(--brown-deep);
+  --secondary: var(--brown);
+  --secondary-foreground: var(--text-cream);
+  --muted: var(--beige);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold-primary);
+  --accent-foreground: var(--brown-deep);
+  --destructive: #c94a3a;
+  --destructive-foreground: #fff8ee;
+  --border: var(--card-border);
+  --input: rgba(201, 162, 74, 0.22);
+  --ring: var(--gold-primary);
+
+  --font-display: "Cormorant Garamond", "Cinzel", "Playfair Display", ui-serif, serif;
+  --font-serif: "Cormorant Garamond", ui-serif, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --gradient-gold: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+  --gradient-warm: linear-gradient(180deg, #fffaf1, var(--bg-primary) 46%, #eadfcd);
+  --gradient-brown: linear-gradient(180deg, var(--brown), var(--brown-deep));
+  --shadow-gold: 0 20px 60px -24px rgba(201, 162, 74, 0.72);
+  --shadow-elegant: 0 30px 80px -34px rgba(43, 26, 18, 0.44);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background:
+      radial-gradient(circle at 50% -10%, rgba(201, 162, 74, 0.22), transparent 34rem),
+      radial-gradient(circle at 0% 55%, rgba(45, 91, 79, 0.08), transparent 28rem),
+      var(--gradient-warm);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+  .text-ivory {
+    color: var(--ivory);
+  }
+  .text-brown {
+    color: var(--brown-deep);
+  }
+  .bg-gold {
+    background: var(--gold);
+  }
+  .hover\:bg-gold-hover:hover {
+    background: var(--gold-hover);
+  }
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  .bg-warm-gradient {
+    background: var(--gradient-warm);
+  }
+  .bg-brown-gradient {
+    background: var(--gradient-brown);
+  }
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-gold {
+    border-color: var(--gold);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .warm-surface {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(201, 162, 74, 0.18), transparent 22rem),
+      linear-gradient(180deg, rgba(255, 252, 245, 0.92), rgba(246, 241, 231, 0.88));
+  }
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: radial-gradient(oklch(0.96 0.02 90) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+  }
+  .oriental-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(110, 31, 42, 0.08) 0 2px, transparent 3px),
+      linear-gradient(
+        30deg,
+        rgba(201, 162, 74, 0.2) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        rgba(201, 162, 74, 0.2) 87.5%,
+        rgba(201, 162, 74, 0.2)
+      ),
+      linear-gradient(
+        150deg,
+        rgba(201, 162, 74, 0.2) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        rgba(201, 162, 74, 0.2) 87.5%,
+        rgba(201, 162, 74, 0.2)
+      ),
+      linear-gradient(
+        30deg,
+        rgba(201, 162, 74, 0.2) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        rgba(201, 162, 74, 0.2) 87.5%,
+        rgba(201, 162, 74, 0.2)
+      ),
+      linear-gradient(
+        150deg,
+        rgba(201, 162, 74, 0.2) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        rgba(201, 162, 74, 0.2) 87.5%,
+        rgba(201, 162, 74, 0.2)
+      );
+    background-position:
+      0 0,
+      0 0,
+      32px 56px,
+      32px 56px;
+    background-size: 64px 112px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
